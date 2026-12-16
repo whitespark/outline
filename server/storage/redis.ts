@@ -36,6 +36,9 @@ const defaultOptions: RedisOptions = {
   tls: (env.REDIS_URL || "").startsWith("rediss://")
     ? {
         rejectUnauthorized: false,
+        // Laravel Cloud resets TLS connections that do not send SNI, which
+        // ioredis only does when servername is set.
+        servername: new URL(env.REDIS_URL || "").hostname,
       }
     : undefined,
 };
